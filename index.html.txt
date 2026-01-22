@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Golden Jubilee: Insights on 50 from the Lubavitcher Rebbe</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <nav class="bg-stone-900 text-stone-100 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl serif-font font-bold tracking-wide text-amber-500">Jubilee 50</div>
+            <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest">
+                <a href="#pillars" class="hover:text-amber-400 transition-colors">The Meaning</a>
+                <a href="#ascent" class="hover:text-amber-400 transition-colors">The Journey</a>
+                <a href="#action" class="hover:text-amber-400 transition-colors">Action</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-stone-100 py-16 md:py-24 px-6 text-center border-b border-stone-200">
+        <div class="max-w-4xl mx-auto">
+            <p class="text-amber-700 font-bold tracking-widest uppercase mb-4 text-sm">A Milestone of Wisdom</p>
+            <h1 class="text-5xl md:text-6xl text-stone-900 mb-6 leading-tight">"Ben Chamishim L'Eitzah"</h1>
+            <h2 class="text-2xl md:text-3xl text-stone-600 mb-8 italic font-light">At Fifty, One Attains the Age of Advice</h2>
+            <p class="text-lg text-stone-600 max-w-2xl mx-auto leading-relaxed">
+                Based on the teachings of the Lubavitcher Rebbe, reaching the age of 50 is not just a biological marker, but a spiritual ascent to a new level of clarity, freedom, and influence.
+            </p>
+            <div class="mt-10">
+                <button onclick="document.getElementById('pillars').scrollIntoView({behavior: 'smooth'})" class="bg-amber-700 hover:bg-amber-800 text-white font-semibold py-3 px-8 rounded shadow transition-colors">
+                    Explore the Significance
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section id="pillars" class="py-16 px-6 bg-white">
+        <div class="container mx-auto max-w-5xl">
+            <div class="mb-12 text-center">
+                <h2 class="text-3xl md:text-4xl text-stone-800 mb-4">The Spiritual Dimensions of 50</h2>
+                <p class="text-stone-600 max-w-3xl mx-auto">
+                    The number 50 holds a unique place in Torah thought. Explore the three primary dimensions highlighted by the Rebbe regarding this milestone. Click the tabs below to uncover the meaning.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center border-b border-stone-200 mb-8" id="pillars-nav">
+                <button onclick="switchPillar('advice')" id="tab-advice" class="active-tab px-6 py-4 text-lg focus:outline-none transition-colors">Age of Advice (Eitzah)</button>
+                <button onclick="switchPillar('jubilee')" id="tab-jubilee" class="px-6 py-4 text-lg text-stone-500 hover:text-stone-700 focus:outline-none transition-colors">The Jubilee (Yovel)</button>
+                <button onclick="switchPillar('gates')" id="tab-gates" class="px-6 py-4 text-lg text-stone-500 hover:text-stone-700 focus:outline-none transition-colors">50th Gate (Nun)</button>
+            </div>
+
+            <div id="pillar-content" class="bg-stone-50 p-8 rounded-lg shadow-inner border border-stone-100 min-h-[300px] flex items-center">
+                </div>
+        </div>
+    </section>
+
+    <section id="ascent" class="py-16 px-6 bg-stone-100">
+        <div class="container mx-auto max-w-6xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl text-stone-800 mb-6">The Ladder of Life</h2>
+                    <p class="text-lg text-stone-700 mb-4">
+                        The Mishna in Pirkei Avot (Ethics of the Fathers) outlines the stages of human development. 
+                    </p>
+                    <p class="text-stone-600 mb-6 leading-relaxed">
+                        While 40 is associated with "Understanding" (Binah)—the ability to derive one idea from another—50 is the age of "Advice" (Eitzah). The Rebbe explains that true advice requires a settled mind that is no longer swayed by the turbulence of youthful emotions. It is the power to see the full picture and guide others objectively.
+                    </p>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-amber-600">
+                        <p class="italic text-stone-800">"Until 50, a person is building their own vessel. At 50, the vessel is complete enough to overflow and nurture others."</p>
+                    </div>
+                </div>
+                 
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-center text-sm font-bold text-stone-500 uppercase tracking-widest mb-4">Pirkei Avot Roadmap</h3>
+                    <div class="chart-container">
+                        <canvas id="lifeStagesChart"></canvas>
+                    </div>
+                    <p class="text-center text-xs text-stone-400 mt-2">Data source: Pirkei Avot Chapter 5</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-stone-900 text-stone-200">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl text-amber-500 mb-4">49 vs. 50: Transcending Nature</h2>
+                <p class="max-w-3xl mx-auto text-stone-300">
+                    The Rebbe teaches that the natural cycle is defined by the number 7 (7 days of the week) and its square, 49 (the days of Sefirat HaOmer). The number 50 represents the "supra-rational"—that which is beyond nature entirely.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-1 flex flex-col justify-center space-y-6">
+                    <div class="bg-stone-800 p-6 rounded-lg border border-stone-700">
+                        <h4 class="text-xl text-amber-400 mb-2 font-bold">The 49 Gates</h4>
+                        <p class="text-sm text-stone-400">Represents human effort. We refine our 7 emotions, each comprising 7 aspects. This is the maximum of human potential.</p>
+                    </div>
+                    <div class="bg-stone-800 p-6 rounded-lg border border-amber-900 shadow-[0_0_15px_rgba(245,158,11,0.1)]">
+                        <h4 class="text-xl text-amber-400 mb-2 font-bold">The 50th Gate</h4>
+                        <p class="text-sm text-stone-400">A gift from Above. Once we complete our work of 49, we are gifted the 50th level—total unity with the Divine essence.</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 bg-stone-800 p-6 rounded-xl border border-stone-700">
+                    <h3 class="text-center text-sm font-bold text-stone-500 uppercase tracking-widest mb-4">Visualizing Transcendence</h3>
+                    <div class="chart-container">
+                        <canvas id="transcendenceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="action" class="py-16 px-6 bg-amber-50">
+        <div class="container mx-auto max-w-4xl">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl text-stone-900 mb-4">The Birthday Campaign</h2>
+                <p class="text-stone-700">
+                    In 1988, the Rebbe launched a campaign to revitalize the Jewish observation of birthdays. A birthday is a "personal Rosh Hashanah." Here is a checklist for your 50th, curated from the Rebbe's directives.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="bg-amber-700 px-6 py-4">
+                    <h3 class="text-white font-bold text-lg">My 50th Birthday Checklist</h3>
+                </div>
+                <div id="checklist-container" class="divide-y divide-stone-100">
+                    </div>
+                <div class="p-6 bg-stone-50 text-center">
+                    <p id="progress-text" class="text-stone-500 text-sm font-bold">0 of 6 Completed</p>
+                    <div class="w-full bg-stone-200 rounded-full h-2.5 mt-2">
+                        <div id="progress-bar" class="bg-amber-600 h-2.5 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-stone-900 text-stone-400 py-10 px-6 text-center text-sm border-t border-stone-800">
+        <p class="mb-2">Generated for the celebration of a 50th Birthday.</p>
+        <p>Based on the teachings of the Lubavitcher Rebbe, Rabbi Menachem M. Schneerson.</p>
+        <p class="mt-4 text-stone-600">May you go from strength to strength.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

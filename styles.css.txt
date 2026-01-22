@@ -1,0 +1,45 @@
+/* Custom font adjustments for a dignified feel */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: #FDFBF7; /* Warm off-white */
+    color: #1F2937;
+}
+
+h1, h2, h3, h4, .serif-font {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Chart Container Styling - MANDATORY */
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 700px; /* Max width constraint */
+    margin-left: auto;
+    margin-right: auto;
+    height: 350px; /* Default height */
+    max-height: 450px;
+}
+
+@media (max-width: 640px) {
+    .chart-container {
+        height: 300px;
+    }
+}
+
+/* Interactive card styles */
+.insight-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.insight-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.active-tab {
+    border-bottom: 3px solid #B45309; /* Amber-700 */
+    color: #78350F; /* Amber-900 */
+    font-weight: 700;
+}
